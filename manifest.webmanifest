@@ -1,0 +1,15 @@
+{
+  "name": "DJ Mix Pro Web",
+  "short_name": "DJ Mix Pro",
+  "description": "Mezcladora DJ PWA con dos tornamesas, efectos, waveform, automix y grabación local.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090912",
+  "theme_color": "#10101a",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

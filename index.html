@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10101a" />
+  <meta name="description" content="Mezcladora DJ web PWA con dos tornamesas, efectos, waveform, automix y grabación." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <title>DJ Mix Pro Web</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PWA Offline Ready</p>
+      <h1>DJ Mix Pro Web</h1>
+    </div>
+    <div class="top-actions">
+      <button id="unlockAudio" class="pill primary">Activar audio</button>
+      <button id="installBtn" class="pill hidden">Instalar app</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="decks-grid">
+      <article class="deck deck-a" data-deck="A">
+        <div class="deck-head">
+          <div>
+            <p class="eyebrow">Tornamesa A</p>
+            <h2 id="titleA">Sin pista cargada</h2>
+          </div>
+          <label class="file-btn">
+            Cargar audio
+            <input id="fileA" type="file" accept="audio/*" />
+          </label>
+        </div>
+
+        <div class="turntable-wrap">
+          <div id="platterA" class="platter">
+            <div class="vinyl-grooves"></div>
+            <div class="needle"></div>
+            <span>A</span>
+          </div>
+          <div class="status-stack">
+            <canvas id="waveA" class="waveform" width="900" height="180"></canvas>
+            <input id="seekA" class="seek" type="range" min="0" max="1000" value="0" />
+            <div class="time-row"><span id="elapsedA">00:00</span><span id="durationA">00:00</span></div>
+          </div>
+        </div>
+
+        <div class="controls-row transport">
+          <button id="backA">-10s</button>
+          <button id="playA" class="primary">Play</button>
+          <button id="cueA">Cue</button>
+          <button id="setCueA">Set Cue</button>
+          <button id="fwdA">+10s</button>
+        </div>
+
+        <div class="knobs">
+          <label>Volumen <input id="volumeA" type="range" min="0" max="1.5" step="0.01" value="1" /></label>
+          <label>Ganancia <input id="gainA" type="range" min="0" max="2" step="0.01" value="1" /></label>
+          <label>Pitch <input id="pitchA" type="range" min="0.5" max="1.5" step="0.001" value="1" /></label>
+          <label>Paneo <input id="panA" type="range" min="-1" max="1" step="0.01" value="0" /></label>
+          <label>Low <input id="lowA" type="range" min="-24" max="24" step="1" value="0" /></label>
+          <label>Mid <input id="midA" type="range" min="-24" max="24" step="1" value="0" /></label>
+          <label>High <input id="highA" type="range" min="-24" max="24" step="1" value="0" /></label>
+          <label>Filtro <input id="filterA" type="range" min="-1" max="1" step="0.01" value="0" /></label>
+        </div>
+        <div class="controls-row tiny">
+          <button id="syncA">Sync pitch con B</button>
+          <button id="brakeA">Brake A</button>
+        </div>
+      </article>
+
+      <aside class="mixer-panel">
+        <div class="panel-card">
+          <p class="eyebrow">Mezcla central</p>
+          <h2>Master Mixer</h2>
+          <div class="meter-block">
+            <div><span>A</span><canvas id="vuA" width="60" height="220"></canvas></div>
+            <div><span>Master</span><canvas id="vuMaster" width="70" height="220"></canvas></div>
+            <div><span>B</span><canvas id="vuB" width="60" height="220"></canvas></div>
+          </div>
+          <label class="cross-label">Crossfader Equal-Power
+            <input id="crossfader" class="crossfader" type="range" min="0" max="1" step="0.001" value="0.5" />
+          </label>
+          <div class="master-controls">
+            <label>Master <input id="masterVolume" type="range" min="0" max="1.5" step="0.01" value="1" /></label>
+            <label>Intensidad FX <input id="fxAmount" type="range" min="0" max="1" step="0.01" value="0.35" /></label>
+          </div>
+        </div>
+
+        <div class="panel-card fx-card">
+          <p class="eyebrow">Efectos globales</p>
+          <div class="fx-grid">
+            <button class="fx" data-fx="echo">Echo</button>
+            <button class="fx" data-fx="reverb">Reverb</button>
+            <button class="fx" data-fx="flanger">Flanger</button>
+            <button class="fx" data-fx="bitcrush">Bitcrush</button>
+            <button class="fx" data-fx="stutter">Stutter</button>
+            <button id="brakeBoth" class="fx danger">Brake global</button>
+          </div>
+        </div>
+
+        <div class="panel-card automix-card">
+          <p class="eyebrow">Automix y grabación</p>
+          <div class="controls-column">
+            <label class="switch"><input id="automix" type="checkbox" /> Automix cerca del final</label>
+            <label>Inicio transición <input id="autoSeconds" type="range" min="8" max="45" value="20" /> <span id="autoSecondsLabel">20s</span></label>
+            <button id="recordBtn" class="primary">Iniciar grabación WebM</button>
+            <a id="downloadRecord" class="download hidden" download="dj-mix-recording.webm">Descargar grabación</a>
+          </div>
+        </div>
+      </aside>
+
+      <article class="deck deck-b" data-deck="B">
+        <div class="deck-head">
+          <div>
+            <p class="eyebrow">Tornamesa B</p>
+            <h2 id="titleB">Sin pista cargada</h2>
+          </div>
+          <label class="file-btn">
+            Cargar audio
+            <input id="fileB" type="file" accept="audio/*" />
+          </label>
+        </div>
+
+        <div class="turntable-wrap">
+          <div id="platterB" class="platter blue">
+            <div class="vinyl-grooves"></div>
+            <div class="needle"></div>
+            <span>B</span>
+          </div>
+          <div class="status-stack">
+            <canvas id="waveB" class="waveform" width="900" height="180"></canvas>
+            <input id="seekB" class="seek" type="range" min="0" max="1000" value="0" />
+            <div class="time-row"><span id="elapsedB">00:00</span><span id="durationB">00:00</span></div>
+          </div>
+        </div>
+
+        <div class="controls-row transport">
+          <button id="backB">-10s</button>
+          <button id="playB" class="primary">Play</button>
+          <button id="cueB">Cue</button>
+          <button id="setCueB">Set Cue</button>
+          <button id="fwdB">+10s</button>
+        </div>
+
+        <div class="knobs">
+          <label>Volumen <input id="volumeB" type="range" min="0" max="1.5" step="0.01" value="1" /></label>
+          <label>Ganancia <input id="gainB" type="range" min="0" max="2" step="0.01" value="1" /></label>
+          <label>Pitch <input id="pitchB" type="range" min="0.5" max="1.5" step="0.001" value="1" /></label>
+          <label>Paneo <input id="panB" type="range" min="-1" max="1" step="0.01" value="0" /></label>
+          <label>Low <input id="lowB" type="range" min="-24" max="24" step="1" value="0" /></label>
+          <label>Mid <input id="midB" type="range" min="-24" max="24" step="1" value="0" /></label>
+          <label>High <input id="highB" type="range" min="-24" max="24" step="1" value="0" /></label>
+          <label>Filtro <input id="filterB" type="range" min="-1" max="1" step="0.01" value="0" /></label>
+        </div>
+        <div class="controls-row tiny">
+          <button id="syncB">Sync pitch con A</button>
+          <button id="brakeB">Brake B</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="tips">
+      <h3>Herramientas extra incluidas</h3>
+      <ul>
+        <li>Atajos: barra espaciadora para A, tecla B para B, flechas para mover el crossfader.</li>
+        <li>Funciona como PWA: puedes instalarla en iPhone/Android/PC desde el navegador compatible.</li>
+        <li>Grabación local en WebM sin subir tus archivos a internet.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>DJ Mix Pro Web - archivos locales, diseño responsivo y listo para GitHub Pages.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
